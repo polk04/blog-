@@ -1,7 +1,7 @@
 from django import forms
 from .models import User
 
-class UserForm(forms.MjdelForm):
+class UserForm(forms.ModelForm):
     class Meta:
         model = User
         fields = ['login', 'password', 'first_name', 'last_name', 'age']
