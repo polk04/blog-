@@ -1,5 +1,12 @@
 from django.db import models
 
+#  роли пользователей
+class Role(models.Model):
+    name = models.CharField(max_length=200, unique=True)
+
+    def __str__(self):
+        return self.name
+        
 #пользователь
 class User(models.Model):
     login = models.CharField(max_length=200, unique=True)
@@ -8,3 +15,4 @@ class User(models.Model):
     last_name = models.CharField(max_length=200)
     age = models.PositiveIntegerField()
     balance = models.FloatField(default=0.0)
+    role = models.ForeignKey(Role, on_delete=models.CASCADE, null=True)

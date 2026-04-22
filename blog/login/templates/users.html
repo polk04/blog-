@@ -1,11 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+{% extends "base.html" %}
+{% block title %}Пользователи{% endblock title %}
+{% block content %}
     <table>
         <tr>
             <th>ID</th>
@@ -14,6 +9,7 @@
             <th>Фамилия</th>
             <th>Возраст</th>
             <th>Баланс</th>
+            <th>Роль</th>
         </tr>
         {% for user in users %}
         <tr>
@@ -23,8 +19,8 @@
             <td>{{ user.last_name }}</td>
             <td>{{ user.age }}</td>
             <td>{{ user.balance }}</td>
+            <td>{{ user.role }}</td>
         </tr>
         {% endfor %}
     </table>
-</body>
-</html>
+{% endblock content %}
